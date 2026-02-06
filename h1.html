@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandCraft - AI Clothing Brand Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {margin:0;font-family:'Roboto',sans-serif;background:linear-gradient(135deg,#f0f4ff,#e0f7ff);color:#333;scroll-behavior:smooth;}
+nav{display:flex;justify-content:space-between;align-items:center;background:#1a1a2e;padding:15px 30px;position:sticky;top:0;z-index:1000;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+nav .logo{color:#00bfff;font-size:1.8em;font-weight:bold;text-decoration:none;}
+nav ul{list-style:none;display:flex;margin:0;padding:0;}
+nav ul li{margin-left:25px;}
+nav ul li a{color:white;text-decoration:none;font-weight:500;transition:0.3s;}
+nav ul li a:hover{color:#00bfff;text-decoration:underline;}
+header{text-align:center;padding:60px 20px 40px 20px;background:linear-gradient(135deg,#00bfff,#3399ff);color:white;}
+header img{width:120px;margin-bottom:20px;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,0.3);}
+header h1{margin:10px 0;font-size:3em;font-weight:700;}
+header p{font-size:1.2em;font-weight:400;}
+.container{max-width:1200px;margin:30px auto;padding:0 20px;}
+.section{background:white;padding:30px;border-radius:15px;margin-bottom:25px;box-shadow:0 8px 20px rgba(0,0,0,0.1);transition: transform 0.3s, box-shadow 0.3s;}
+.section:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,0.2);}
+h2{margin-top:0;color:#3399ff;}
+select,input,textarea,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #ccc;font-size:1em;}
+button{background:linear-gradient(135deg,#3399ff,#00bfff);color:white;border:none;cursor:pointer;font-weight:bold;transition:0.3s;}
+button:hover{background:linear-gradient(135deg,#00bfff,#3399ff);}
+.output{margin-top:15px;padding:12px;background:#f0f8ff;border-radius:8px;min-height:50px;font-weight:500;font-size:1em;color:#0077cc;}
+footer{text-align:center;padding:20px;background:#1a1a2e;color:white;margin-top:30px;}
+@media (max-width:768px){nav ul{flex-direction:column;}nav ul li{margin:10px 0;}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#" class="logo">BrandCraft</a>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Login</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#">About</a></li>
+</ul>
+</nav>
+<header>
+<img src="https://via.placeholder.com/120x120.png?text=BC" alt="BrandCraft Logo">
+<h1>BrandCraft</h1>
+<p>Your AI-Powered Clothing Brand Assistant</p>
+</header>
+<div class="container">
+<div class="section">
+<h2>Brand Name Generator</h2>
+<label for="brandSelect">Select your style/theme:</label>
+<select id="brandSelect">
+<option value="Urban">Urban</option>
+<option value="Casual">Casual</option>
+<option value="Streetwear">Streetwear</option>
+<option value="Formal">Formal</option>
+<option value="EcoFriendly">Eco-Friendly</option>
+</select>
+<button onclick="generateBrandName()">Generate Name</button>
+<div class="output" id="brandOutput">Your brand name will appear here...</div>
+</div>
+
+<div class="section">
+<h2>Logo Creator</h2>
+<input type="text" id="logoInput" placeholder="Enter your brand name">
+<button onclick="generateLogo()">Generate Logo</button>
+<div class="output" id="logoPreview">Your logo will appear here...</div>
+</div>
+
+<div class="section">
+<h2>Content Automation</h2>
+<textarea id="descInput" placeholder="Describe your brand..."></textarea>
+<button onclick="generateDescription()">Generate Content</button>
+<div class="output" id="descOutput">Generated content will appear here...</div>
+</div>
+
+<div class="section">
+<h2>Sentiment Analysis</h2>
+<textarea id="feedbackInput" placeholder="Enter customer feedback..."></textarea>
+<button onclick="analyzeSentiment()">Analyze Sentiment</button>
+<div class="output" id="sentimentOutput">Sentiment results will appear here...</div>
+</div>
+
+<div class="section">
+<h2>Branding Assistant</h2>
+<input type="text" id="assistantInput" placeholder="Ask me anything about your brand...">
+<button onclick="brandingAssistant()">Ask</button>
+<div class="output" id="assistantOutput">Suggestions will appear here...</div>
+</div>
+</div>
+<footer>&copy; 2026 BrandCraft - Hackathon Project</footer>
+
+<script>
+// Helper function to call backend
+async function postData(url = '', data = {}) {
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(data)
+    });
+    return response.json();
+}
+
+// Brand Name Generator
+async function generateBrandName() {
+    const style = document.getElementById('brandSelect').value;
+    const data = await postData('/generate_brand_name', {style: style});
+    document.getElementById('brandOutput').innerText = data.brand_name;
+}
+
+// Logo Creator
+async function generateLogo() {
+    const brand_name = document.getElementById('logoInput').value;
+    if(!brand_name) { alert('Enter your brand name!'); return; }
+    const data = await postData('/generate_logo', {brand_name});
+    document.getElementById('logoPreview').innerHTML = `<img src="${data.logo_url}" alt="Logo" style="width:150px;border-radius:15px;">`;
+}
+
+// Content Automation
+async function generateDescription() {
+    const description = document.getElementById('descInput').value;
+    if(!description) { alert('Describe your brand!'); return; }
+    const data = await postData('/generate_content', {description});
+    document.getElementById('descOutput').innerText = data.content;
+}
+
+// Sentiment Analysis
+async function analyzeSentiment() {
+    const feedback = document.getElementById('feedbackInput').value;
+    if(!feedback) { alert('Enter customer feedback!'); return; }
+    const data = await postData('/analyze_sentiment', {feedback});
+    document.getElementById('sentimentOutput').innerText = data.sentiment;
+}
+
+// Branding Assistant
+async function brandingAssistant() {
+    const query = document.getElementById('assistantInput').value;
+    if(!query) { alert('Ask something!'); return; }
+    const data = await postData('/branding_assistant', {query});
+    document.getElementById('assistantOutput').innerText = data.suggestion;
+}
+</script>
+
+</body>
+</html>
+"""
+
