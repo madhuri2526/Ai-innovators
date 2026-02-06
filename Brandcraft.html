@@ -1,0 +1,208 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrandCraft – Clothing Visual Preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #020617;
+      --border: #1e293b;
+      --primary: #2563eb;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1e293b 0%, transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 980px;
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    }
+    h1 { margin: 0 0 6px; text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 18px; }
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    select, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    button {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #2563eb, #22c55e);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      letter-spacing: .3px;
+      box-shadow: 0 10px 20px rgba(37,99,235,.35);
+    }
+    .result { display: none; margin-top: 14px; animation: fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #020617;
+    }
+    .card h3 { margin: 6px 0 10px; font-size: 16px; color: #c7d2fe; }
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px dashed var(--border);
+      display: grid;
+      place-items: center;
+    }
+    img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+    .tagline {
+      grid-column: span 2;
+      margin-top: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #020617;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: .3px;
+    }
+    @media (max-width: 640px) {
+      .form { grid-template-columns: 1fr; }
+      button { grid-column: span 1; }
+      .grid { grid-template-columns: 1fr; }
+      .tagline { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BrandCraft 🧵✨</h1>
+    <p class="subtitle">Select style & audience → get logo, clothing visual & tagline</p>
+
+    <div class="form">
+      <select id="style">
+        <option value="urban">Urban Wear</option>
+        <option value="street">Street Wear</option>
+        <option value="traditional">Traditional Wear</option>
+        <option value="casual">Casual Wear</option>
+      </select>
+
+      <select id="audience">
+        <option value="boys">Boys</option>
+        <option value="girls">Girls</option>
+        <option value="unisex">Unisex</option>
+      </select>
+
+      <button onclick="showImages()">Generate</button>
+    </div>
+
+    <div id="result" class="result">
+      <div class="grid">
+        <div class="card">
+          <h3>Logo</h3>
+          <div class="img-wrap">
+            <img id="logoImg" src="" alt="Logo preview" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Clothing Visual</h3>
+          <div class="img-wrap">
+            <img id="productImg" src="" alt="Clothing preview" />
+          </div>
+        </div>
+
+        <div class="tagline">
+          <strong>Tagline:</strong> <span id="taglineText">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Taglines by style
+    const taglines = {
+      urban: ["City style, redefined.", "Urban looks, everyday comfort.", "Built for modern streets."],
+      street: ["Own the streets.", "Street vibes. Real style.", "Bold fits for bold moves."],
+      traditional: ["Rooted in tradition, styled for today.", "Heritage with a modern touch.", "Tradition you can wear."],
+      casual: ["Everyday comfort, everyday style.", "Simple fits for daily life.", "Comfort that looks good."]
+    };
+
+    // Image links (Unsplash + Zara link for Girls Urban)
+    const logoLinks = {
+      urban: "https://source.unsplash.com/featured/800x600?logo,minimal,modern",
+      street: "https://source.unsplash.com/featured/800x600?streetwear,logo,brand",
+      traditional: "https://source.unsplash.com/featured/800x600?ethnic,logo,design",
+      casual: "https://source.unsplash.com/featured/800x600?minimal,logo,design"
+    };
+
+    const productLinks = {
+      boys: {
+        urban: "https://tse2.mm.bing.net/th/id/OIP.Ha6NYiz5T9_u28Bq6k43lQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3",
+        street: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/e6ae28205474089.66bb9428c003a.jpg",
+        traditional: "https://i.pinimg.com/originals/47/b2/37/47b237cd55e2bcab8598d8fb426cc742.jpg",
+        casual: "https://source.unsplash.com/featured/800x600?men,casual,tshirt"
+      },
+      girls: {
+        urban: "https://static.zara.net/assets/public/c527/618d/f87a45c29a4b/35f1589469ea/06162096093-e1/06162096093-e1.jpg?ts=1749742177636&w=375",
+        street: "https://i.pinimg.com/originals/af/38/fe/af38feb9c63cd970fdf72d892ed9aa86.png",
+        traditional: "https://i.pinimg.com/originals/0e/70/b1/0e70b1a8127dce36ebb8fa75235c3263.jpg",
+        casual: "https://source.unsplash.com/featured/800x600?womens,casual,dress"
+      },
+      unisex: {
+        urban: "https://source.unsplash.com/featured/800x600?urban,fashion,streetwear",
+        street: "https://source.unsplash.com/featured/800x600?streetwear,fashion,hoodie",
+        traditional: "https://source.unsplash.com/featured/800x600?traditional,ethnic,fashion",
+        casual: "https://source.unsplash.com/featured/800x600?casual,fashion,tshirt"
+      }
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Safer cache-busting (works even if URL already has ?)
+    function bustCache(url) {
+      const joiner = url.includes("?") ? "&" : "?";
+      return url + joiner + "sig=" + Math.floor(Math.random() * 100000);
+    }
+
+    function showImages() {
+      const style = document.getElementById("style").value;
+      const audience = document.getElementById("audience").value;
+
+      document.getElementById("logoImg").src = bustCache(logoLinks[style]);
+      document.getElementById("productImg").src = bustCache(productLinks[audience][style]);
+      document.getElementById("taglineText").innerText = pick(taglines[style]);
+
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>
