@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandCraft - AI Clothing Brand Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4ff;
+        color: #333;
+    }
+
+    /* Navigation Bar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #1a1a2e;
+        padding: 15px 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    nav .logo {
+        color: #00bfff;
+        font-size: 1.8em;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li {
+        margin-left: 25px;
+    }
+
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #00bfff;
+        text-decoration: underline;
+    }
+
+    /* Header Section */
+    header {
+        text-align: center;
+        padding: 60px 20px 40px 20px;
+        background: #d9f0ff;
+        color: #1a1a2e;
+    }
+
+    header img {
+        width: 120px;
+        margin-bottom: 20px;
+        border-radius: 20px;
+    }
+
+    header h1 {
+        margin: 10px 0;
+        font-size: 3em;
+        font-weight: 700;
+    }
+
+    header p {
+        font-size: 1.2em;
+        font-weight: 500;
+        color: #0077cc;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .section {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #3399ff;
+    }
+
+    select, input, textarea, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+    }
+
+    button {
+        background: #3399ff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #00bfff;
+    }
+
+    .output {
+        margin-top: 15px;
+        padding: 12px;
+        background: #e6f2ff;
+        border-radius: 8px;
+        min-height: 50px;
+        font-weight: 500;
+        font-size: 1em;
+        color: #0077cc;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #1a1a2e;
+        color: white;
+        margin-top: 30px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#" class="logo">BrandCraft</a>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Login</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">About</a></li>
+    </ul>
+</nav>
+
+<!-- Header -->
+<header>
+    <img src="https://via.placeholder.com/120x120.png?text=BC" alt="BrandCraft Logo">
+    <h1>BrandCraft</h1>
+    <p>Impress YoungStars </p>
+    <p> Your AI-Powered Clothing Brand Assistant</p>
+</header>
+
+<div class="container">
+    <!-- Brand Name Generator -->
+    <div class="section">
+        <h2>Brand Name Generator</h2>
+        <label for="brandSelect">Select your style/theme:</label>
+        <select id="brandSelect">
+            <option value="Western">Western</option>
+            <option value="Casual">Casual</option>
+            <option value="Wedding store">wedding store</option>
+            <option value="Formal">Formal</option>
+            <option value="EcoFriendly">Eco-Friendly</option>
+        </select>
+        <button onclick="generateBrandName()">Generate Name</button>
+        <div class="output" id="brandOutput">Your brand name will appear here...</div>
+    </div>
+
+    <!-- Logo Creator -->
+    <div class="section">
+        <h2>Logo Creator</h2>
+        <input type="text" id="logoInput" placeholder="Enter your brand name">
+        <button onclick="generateLogo()">Generate Logo</button>
+        <div class="output" id="logoPreview">Your logo will appear here...</div>
+    </div>
+
+    <!-- Content Automation -->
+    <div class="section">
+        <h2>Content Automation</h2>
+        <textarea id="descInput" placeholder="Describe your brand..."></textarea>
+        <button onclick="generateDescription()">Generate Content</button>
+        <div class="output" id="descOutput">Generated content will appear here...</div>
+    </div>
+
+    <!-- Sentiment Analysis -->
+    <div class="section">
+        <h2>Sentiment Analysis</h2>
+        <textarea id="feedbackInput" placeholder="Enter customer feedback..."></textarea>
+        <button onclick="analyzeSentiment()">Analyze Sentiment</button>
+        <div class="output" id="sentimentOutput">Sentiment results will appear here...</div>
+    </div>
+
+    <!-- Branding Assistant -->
+    <div class="section">
+        <h2>Branding Assistant</h2>
+        <input type="text" id="assistantInput" placeholder="Ask me anything about your brand...">
+        <button onclick="brandingAssistant()">Ask</button>
+        <div class="output" id="assistantOutput">Suggestions will appear here...</div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 BrandCraft - Hackathon Project
+</footer>
+
+<script>
+    // Brand Name Generator
+    function generateBrandName() {
+        const style = document.getElementById('brandSelect').value;
+        const suffixes = ['Wear','Threads','Co','Studio','Collection'];
+        const randomSuffix = suffixes[Math.floor(Math.random()*suffixes.length)];
+        document.getElementById('brandOutput').innerText = style + randomSuffix;
+    }
+
+    // Logo Creator (placeholder)
+    function generateLogo() {
+        const brandName = document.getElementById('logoInput').value;
+        if(!brandName) { alert("Enter your brand name!"); return; }
+        document.getElementById('logoPreview').innerHTML = `
+            <div style="
+                font-size:2em;
+                font-weight:bold;
+                color:white;
+                background:#3399ff;
+                padding:20px 40px;
+                display:inline-block;
+                border-radius:20px;
+            ">${brandName}</div>`;
+    }
+
+    // Content Automation
+    function generateDescription() {
+        const input = document.getElementById('descInput').value;
+        if(!input) { alert("Describe your brand!"); return; }
+        const samples = [
+            `Introducing ${input} – where style meets comfort.`,
+            `${input} is redefining fashion with modern trends.`,
+            `Experience the elegance of ${input} in every piece.`,
+            `${input}: Fashion designed for the bold and creative.`
+        ];
+        document.getElementById('descOutput').innerText = samples[Math.floor(Math.random()*samples.length)];
+    }
+
+    // Sentiment Analysis (dummy)
+    function analyzeSentiment() {
+        const feedback = document.getElementById('feedbackInput').value;
+        if(!feedback) { alert("Enter customer feedback!"); return; }
+        const sentiments = ["Positive 😊","Neutral 😐","Negative 😟"];
+        document.getElementById('sentimentOutput').innerText = sentiments[Math.floor(Math.random()*sentiments.length)];
+    }
+
+    // Branding Assistant
+    function brandingAssistant() {
+        const query = document.getElementById('assistantInput').value.toLowerCase();
+        if(query.includes('colors')) {
+            document.getElementById('assistantOutput').innerText = "Suggested Colors: Black, White, Coral, Navy Blue.";
+        } else if(query.includes('logo')) {
+            document.getElementById('assistantOutput').innerText = "Logo Ideas: Minimalistic icon with brand initials.";
+        } else if(query.includes('style')) {
+            document.getElementById('assistantOutput').innerText = "Style Suggestions: Streetwear, Casual, Urban Chic.";
+        } else {
+            document.getElementById('assistantOutput').innerText = "Try asking about 'colors', 'logo', or 'style'.";
+        }
+    }
+</script>
+
+</body>
+</html>
